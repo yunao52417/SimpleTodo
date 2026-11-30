@@ -30,10 +30,10 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AE6800A030BD7436003F2378 /* Exceptions for "SimpleTodo" folder in "SimpleTodo" target */ = {
+		AE6800B730BD778C003F2378 /* Exceptions for "SimpleTodo" folder in "SimpleTodo" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				Resource/Info.plist,
 			);
 			target = AE68007730BD7431003F2378 /* SimpleTodo */;
 		};
@@ -43,7 +43,7 @@
 		AE68007A30BD7431003F2378 /* SimpleTodo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AE6800A030BD7436003F2378 /* Exceptions for "SimpleTodo" folder in "SimpleTodo" target */,
+				AE6800B730BD778C003F2378 /* Exceptions for "SimpleTodo" folder in "SimpleTodo" target */,
 			);
 			path = SimpleTodo;
 			sourceTree = "<group>";
@@ -291,7 +291,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LS2945L3R6;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = SimpleTodo/Info.plist;
+				INFOPLIST_FILE = SimpleTodo/Resource/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -323,7 +323,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LS2945L3R6;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = SimpleTodo/Info.plist;
+				INFOPLIST_FILE = SimpleTodo/Resource/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
