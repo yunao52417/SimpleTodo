@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Todo: Codable {
+struct Todo: Hashable {
     let userId: Int
     let id: Int
     let title: String

@@ -17,6 +17,7 @@ final class RemoteTodoRepository: TodoRepositoryProtocol {
 
     func fetchTodos() -> AnyPublisher<[Todo], TodoError> {
         return client.send(endpoint: .getTodos())
+            .map { (dtos: [TodoDTO]) in dtos.map { $0.toEntity() } }
             .mapError { error in
                 if let error = error as? APIError {
                     return TodoError.getTodos(series: .getTodoList, code: error.code())

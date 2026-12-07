@@ -27,7 +27,7 @@ extension Endpoint {
     }
 
     static func postTodo(todo: Todo) -> Endpoint {
-        return Endpoint(method: .post, path: "/todo", args: nil, parameters: todo)
+        return Endpoint(method: .post, path: "/todo", args: nil, parameters: TodoDTO(todo))
     }
 }
 
