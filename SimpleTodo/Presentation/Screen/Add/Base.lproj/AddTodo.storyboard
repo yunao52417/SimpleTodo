@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="An1-nc-001">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Add Todo View Controller-->
+        <scene sceneID="Av1-sc-001">
+            <objects>
+                <viewController id="Av1-vc-001" customClass="AddTodoViewController" customModule="SimpleTodo" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Av1-vw-001">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Av1-pb-001">
+                                <rect key="frame" x="20" y="119" width="353" height="219"/>
+                                <color key="backgroundColor" systemColor="secondarySystemFillColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" secondItem="Av1-pb-001" secondAttribute="width" multiplier="0.62" id="Av1-ar-001"/>
+                                </constraints>
+                                <connections>
+                                    <action selector="photoTapped:" destination="Av1-vc-001" eventType="touchUpInside" id="Av1-a01-001"/>
+                                </connections>
+                            <userDefinedRuntimeAttributes><userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><real key="value" value="18"/></userDefinedRuntimeAttribute><userDefinedRuntimeAttribute type="string" keyPath="layer.cornerCurve" value="continuous"/></userDefinedRuntimeAttributes></button>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Av1-pv-001">
+                                <rect key="frame" x="20" y="119" width="353" height="219"/>
+                            <userDefinedRuntimeAttributes><userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><real key="value" value="18"/></userDefinedRuntimeAttribute><userDefinedRuntimeAttribute type="string" keyPath="layer.cornerCurve" value="continuous"/></userDefinedRuntimeAttributes></imageView>
+                            <stackView opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Av1-ps-001">
+                                <rect key="frame" x="156" y="203" width="81" height="51"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Av1-ic-001">
+                                        <rect key="frame" x="24.5" y="0.0" width="32" height="25"/>
+                                        <color key="tintColor" systemColor="secondaryLabelColor"/>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="사진 선택" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Av1-lb-001">
+                                        <rect key="frame" x="0.0" y="33" width="81" height="18"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="할 일을 입력하세요" textAlignment="natural" clearButtonMode="whileEditing" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Av1-tf-001">
+                                <rect key="frame" x="20" y="354" width="353" height="52"/>
+                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="52" id="Av1-th-001"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                <textInputTraits key="textInputTraits" returnKeyType="done"/>
+                                <connections>
+                                    <action selector="textChanged:" destination="Av1-vc-001" eventType="editingChanged" id="Av1-a02-001"/>
+                                    <outlet property="delegate" destination="Av1-vc-001" id="Av1-o10-001"/>
+                                </connections>
+                            <userDefinedRuntimeAttributes><userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><real key="value" value="14"/></userDefinedRuntimeAttribute></userDefinedRuntimeAttributes></textField>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Av1-sa-001"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Av1-pb-001" firstAttribute="top" secondItem="Av1-sa-001" secondAttribute="top" constant="16" id="Av1-k01-001"/>
+                            <constraint firstItem="Av1-pb-001" firstAttribute="leading" secondItem="Av1-sa-001" secondAttribute="leading" constant="20" id="Av1-k02-001"/>
+                            <constraint firstItem="Av1-sa-001" firstAttribute="trailing" secondItem="Av1-pb-001" secondAttribute="trailing" constant="20" id="Av1-k03-001"/>
+                            <constraint firstItem="Av1-pv-001" firstAttribute="top" secondItem="Av1-pb-001" secondAttribute="top" id="Av1-k04-001"/>
+                            <constraint firstItem="Av1-pv-001" firstAttribute="bottom" secondItem="Av1-pb-001" secondAttribute="bottom" id="Av1-k05-001"/>
+                            <constraint firstItem="Av1-pv-001" firstAttribute="leading" secondItem="Av1-pb-001" secondAttribute="leading" id="Av1-k06-001"/>
+                            <constraint firstItem="Av1-pv-001" firstAttribute="trailing" secondItem="Av1-pb-001" secondAttribute="trailing" id="Av1-k07-001"/>
+                            <constraint firstItem="Av1-ps-001" firstAttribute="centerX" secondItem="Av1-pb-001" secondAttribute="centerX" id="Av1-k08-001"/>
+                            <constraint firstItem="Av1-ps-001" firstAttribute="centerY" secondItem="Av1-pb-001" secondAttribute="centerY" id="Av1-k09-001"/>
+                            <constraint firstItem="Av1-tf-001" firstAttribute="top" secondItem="Av1-pb-001" secondAttribute="bottom" constant="16" id="Av1-k10-001"/>
+                            <constraint firstItem="Av1-tf-001" firstAttribute="leading" secondItem="Av1-pb-001" secondAttribute="leading" id="Av1-k11-001"/>
+                            <constraint firstItem="Av1-tf-001" firstAttribute="trailing" secondItem="Av1-pb-001" secondAttribute="trailing" id="Av1-k12-001"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="새 할 일" id="Av1-ni-001">
+                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="Av1-cn-001">
+                            <connections>
+                                <action selector="cancelTapped:" destination="Av1-vc-001" id="Av1-a03-001"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" title="추가" style="done" id="Av1-ad-001">
+                            <connections>
+                                <action selector="addTapped:" destination="Av1-vc-001" id="Av1-a04-001"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="addItem" destination="Av1-ad-001" id="Av1-o01-001"/>
+                        <outlet property="photoButton" destination="Av1-pb-001" id="Av1-o02-001"/>
+                        <outlet property="photoIcon" destination="Av1-ic-001" id="Av1-o03-001"/>
+                        <outlet property="photoLabel" destination="Av1-lb-001" id="Av1-o04-001"/>
+                        <outlet property="photoView" destination="Av1-pv-001" id="Av1-o05-001"/>
+                        <outlet property="placeholderStack" destination="Av1-ps-001" id="Av1-o06-001"/>
+                        <outlet property="textField" destination="Av1-tf-001" id="Av1-o07-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Av1-fr-001" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1000" y="100"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="An1-sc-001">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="An1-nc-001" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="An1-nb-001">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Av1-vc-001" kind="relationship" relationship="rootViewController" id="An1-sg-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="An1-fr-001" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="100" y="100"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="secondarySystemFillColor">
+            <color red="0.47058823529411764" green="0.47058823529411764" blue="0.50196078431372548" alpha="0.16" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
