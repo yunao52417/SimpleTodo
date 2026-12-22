@@ -1,5 +1,7 @@
 # SimpleTodo
 
+https://github.com/user-attachments/assets/7a3c6730-3128-433a-93fe-c48d7ce218bb
+
 **Clean Architecture + MVVM** で設計した、写真を付けられる iOS の ToDo アプリです。UIKit と Combine で作っています。
 
 - **Clean Architecture**：Presentation / Domain / Data の 3 層に分け、依存の向きを Domain に集めています
