@@ -30,6 +30,15 @@ class TodoServiceAlert {
                 // T01
             case .getTodos(let series, let code):
                 message = "Todo取得に失敗しました。[\(series.code())-\(code)]"
+                // T02
+            case .postTodo(let series, let code):
+                message = "Todo追加に失敗しました。[\(series.code())-\(code)]"
+                // T03
+            case .updateTodo(let series, let code):
+                message = "Todo更新に失敗しました。[\(series.code())-\(code)]"
+                // T04
+            case .deleteTodo(let series, let code):
+                message = "Todo削除に失敗しました。[\(series.code())-\(code)]"
             }
         }
 
