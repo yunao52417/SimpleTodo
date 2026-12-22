@@ -7,9 +7,15 @@
 
 import Foundation
 
-struct Todo: Hashable {
+/// Diffable DataSource で使うため nonisolated + Sendable にする
+nonisolated struct Todo: Hashable, Sendable {
     let userId: Int
     let id: Int
-    let title: String
-    let completed: Bool
+    var title: String
+    var completed: Bool
+    var createdAt: Date = .now
+    /// 登録写真（JPEG）
+    var imageData: Data?
+    /// 写真を登録・変更した日時（キャッシュキーに使う）
+    var imageUpdatedAt: Date?
 }
