@@ -15,8 +15,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
 
-        let client = APIClient(host: "jsonplaceholder.typicode.com", scheme: "https")
-        let repo = RemoteTodoRepository(client: client)
+        // 保存先を変えるときはここを差し替える（RemoteTodoRepository など）
+        let repo = UserDefaultsTodoRepository()
         let usecase = TodoUseCase(repo: repo)
 
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
@@ -25,7 +25,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
 
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = UINavigationController(rootViewController: mainVC)
+        let navigationController = UINavigationController(rootViewController: mainVC)
+        navigationController.navigationBar.prefersLargeTitles = true
+        window.rootViewController = navigationController
         window.makeKeyAndVisible()
         self.window = window
     }
