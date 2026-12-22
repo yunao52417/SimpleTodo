@@ -28,4 +28,19 @@ final class RemoteTodoRepository: TodoRepositoryProtocol {
             }
             .eraseToAnyPublisher()
     }
+
+    // TODO: 未実装
+    func postTodo(todo: Todo) -> AnyPublisher<Void, TodoError> {
+        return Fail(error: .postTodo(series: .postTodo, code: APIError.unknown.code())).eraseToAnyPublisher()
+    }
+
+    // TODO: 未実装
+    func updateTodo(todo: Todo) -> AnyPublisher<Void, TodoError> {
+        return Fail(error: .updateTodo(series: .updateTodo, code: APIError.unknown.code())).eraseToAnyPublisher()
+    }
+
+    // TODO: 未実装
+    func deleteTodo(todo: Todo) -> AnyPublisher<Void, TodoError> {
+        return Fail(error: .deleteTodo(series: .deleteTodo, code: APIError.unknown.code())).eraseToAnyPublisher()
+    }
 }

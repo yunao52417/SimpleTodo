@@ -10,7 +10,7 @@ import Combine
 
 protocol TodoRepositoryProtocol {
     func fetchTodos() -> AnyPublisher<[Todo], TodoError>
-    func postTodo(todo: Todo)
-    func updateTodo(todo: Todo)
-    func deleteTodo(todo: Todo)
+    func postTodo(todo: Todo) -> AnyPublisher<Void, TodoError>
+    func updateTodo(todo: Todo) -> AnyPublisher<Void, TodoError>
+    func deleteTodo(todo: Todo) -> AnyPublisher<Void, TodoError>
 }
