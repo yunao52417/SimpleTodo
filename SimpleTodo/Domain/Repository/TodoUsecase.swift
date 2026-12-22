@@ -9,13 +9,15 @@ import Foundation
 import Combine
 
 protocol TodoUsecaseProtocol {
+    init(repo: any TodoRepositoryProtocol)
+
     func fetchTodos() -> AnyPublisher<[Todo], TodoError>
 }
 
 final class TodoUseCase: TodoUsecaseProtocol {
     private let repo: TodoRepositoryProtocol
 
-    init(repo: TodoRepositoryProtocol) {
+    init(repo: any TodoRepositoryProtocol) {
         self.repo = repo
     }
 

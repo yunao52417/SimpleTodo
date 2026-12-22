@@ -9,9 +9,9 @@ import Foundation
 import Combine
 
 final class RemoteTodoRepository: TodoRepositoryProtocol {
-    private let client: APIClientProtocol
+    private let client: any APIClientProtocol
 
-    init(client: APIClientProtocol) {
+    init(client: any APIClientProtocol) {
         self.client = client
     }
 

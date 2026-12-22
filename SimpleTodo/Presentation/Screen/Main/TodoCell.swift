@@ -9,6 +9,7 @@ import UIKit
 
 final class TodoCell: UITableViewCell {
     @IBOutlet weak var label: UILabel!
+    @IBOutlet weak var checkButton: UIButton!
     
     override func prepareForReuse() {
         super.prepareForReuse()
@@ -24,10 +25,14 @@ final class TodoCell: UITableViewCell {
 
         // Configure the view for the selected state
     }
-    
-    // TODO: 置き換え
-//    func configure(_ item: Todo) {
-//        self.label.text = item.title
-//    }
+
+    func configure(_ item: Todo) {
+        let checkButtonImage = item.completed ?
+        UIImage(systemName: "checkmark.circle") :
+        UIImage(systemName: "circle")
+
+        self.label.text = item.title
+        self.checkButton.setImage(checkButtonImage, for: .normal)
+    }
     
 }

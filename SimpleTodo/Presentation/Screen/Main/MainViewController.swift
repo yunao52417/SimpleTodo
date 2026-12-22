@@ -10,8 +10,17 @@ import Combine
 
 final class MainViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
-    private let viewModel = MainViewModel()
     private var cancellables = Set<AnyCancellable>()
+    private let viewModel: MainViewModel
+
+    init?(coder: NSCoder, viewModel: MainViewModel) {
+        self.viewModel = viewModel
+        super.init(coder: coder)
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -26,12 +35,17 @@ final class MainViewController: UIViewController {
     }
     
     private func bind() {
-//        tableView.bind(viewModel.$items.eraseToAnyPublisher(), cellType: TodoCell.self) { cell, item in
-//            cell.configure(item)
-//        }
-//        .store(in: &cancellables)
+        tableView.bind(viewModel.$todos.eraseToAnyPublisher(), cellType: TodoCell.self) { cell, item in
+            cell.configure(item)
+        }
+        .store(in: &cancellables)
+
+        viewModel.errorPublisher
+            .sink { [weak self] error in
+                guard let self = self else { return }
+                TodoServiceAlert(self, error: error).show()
+            }
+            .store(in: &cancellables)
     }
-
-
 }
 
